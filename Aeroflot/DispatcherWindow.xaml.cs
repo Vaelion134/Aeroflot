@@ -43,6 +43,12 @@ namespace Aeroflot
                 MessageBox.Show("Проверьте поля: время в формате 09:30, цена больше нуля");
                 return false;
             }
+            if (Data.Flights.Any(x => x != f && x.Number == NumberBox.Text.Trim()
+                && x.Date == DateBox.SelectedDate.Value))
+            {
+                MessageBox.Show("Рейс с таким номером на эту дату уже есть");
+                return false;
+            }
             f.Number = NumberBox.Text.Trim();
             f.Direction = DirectionBox.Text.Trim();
             f.Date = DateBox.SelectedDate.Value;
