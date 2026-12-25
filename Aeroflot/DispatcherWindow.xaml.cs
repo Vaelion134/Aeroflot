@@ -32,7 +32,6 @@ namespace Aeroflot
             StatusBox.SelectedIndex = f.Status == "в полёте" ? 1 : f.Status == "завершён" ? 2 : 0;
         }
 
-        // переносит данные из формы в рейс, false если есть ошибка
         private bool Fill(Flight f)
         {
             if (new[] { NumberBox, DirectionBox, PlaneBox }.Any(b => string.IsNullOrWhiteSpace(b.Text))
