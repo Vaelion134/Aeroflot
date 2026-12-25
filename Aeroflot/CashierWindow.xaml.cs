@@ -41,7 +41,7 @@ namespace Aeroflot
                 CostText.Text = "Нет доступных рейсов";
                 return;
             }
-            // ряды: первый класс 1-2, бизнес 3-5, эконом 6-20
+            
             int from = ClassBox.SelectedIndex == 2 ? 1 : ClassBox.SelectedIndex == 1 ? 3 : 6;
             int to = ClassBox.SelectedIndex == 2 ? 2 : ClassBox.SelectedIndex == 1 ? 5 : 20;
             var seats = new List<string>();
@@ -59,7 +59,6 @@ namespace Aeroflot
 
         private void Seat_Changed(object sender, SelectionChangedEventArgs e) => DrawSeats();
 
-        // рисует схему салона для выбранного класса
         private void DrawSeats()
         {
             if (SeatPanel == null || !(FlightBox.SelectedItem is Flight flight)) return;
@@ -84,10 +83,9 @@ namespace Aeroflot
                         button.Background = Brushes.Gray;
                     else if (seat != SeatBox.SelectedItem as string)
                         button.Background = (Brush)FindResource("Primary");
-                    button.Click += (s, e) => SeatBox.SelectedItem = seat;
+                    button.Click += (object sender, RoutedEventArgs e) => SeatBox.SelectedItem = seat;
                     line.Children.Add(button);
 
-                    // проход между креслами C и D
                     if (letter == 'C') line.Children.Add(new Border { Width = 24 });
                 }
                 SeatPanel.Children.Add(line);
